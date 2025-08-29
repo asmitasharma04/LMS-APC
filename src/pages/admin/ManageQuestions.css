@@ -1,0 +1,98 @@
+/* ManageQuestions.css */
+
+.manage-questions {
+  padding: 24px;
+  max-width: 700px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.manage-questions h2,
+.manage-questions h3 {
+  color: #2c3e50;
+  margin-bottom: 16px;
+}
+
+.manage-questions form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.manage-questions textarea {
+  resize: vertical;
+  min-height: 80px;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.manage-questions textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.3);
+}
+
+.manage-questions div {
+  display: flex;
+  gap: 10px;
+}
+
+.manage-questions input[type="text"] {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+}
+
+.manage-questions input[type="text"]:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.3);
+}
+
+.manage-questions input[type="number"] {
+  width: 80px;
+  padding: 8px 12px;
+  font-size: 1rem;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+}
+
+.manage-questions input[type="number"]:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.3);
+}
+
+.manage-questions button {
+  align-self: flex-start;
+  padding: 10px 20px;
+  background-color: #3498db;
+  color: #fff;
+  font-size: 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.manage-questions button:hover {
+  background-color: #2980b9;
+}
+
+.manage-questions ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.manage-questions li {
+  padding: 12px 0;
+  border-bottom: 1px solid #ecf0f1;
+  font-size: 1rem;
+  color: #34495e;
+}
