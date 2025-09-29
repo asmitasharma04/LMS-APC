@@ -1,105 +1,65 @@
-import React, { useState, useEffect } from "react";
-import { createQuestion, getQuestionsForAssessmentAdmin } from "../../services/api";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import "./ManageQuestions.css"; // Import the CSS
+import { getQuestionsForAssessmentAdmin, createQuestion } from "../../services/api";
+import "./ManageQuestions.css";   // ✅ CSS import
 
 export default function ManageQuestions() {
   const { assessmentId } = useParams();
-  const [questionText, setQuestionText] = useState("");
-  const [options, setOptions] = useState(["", "", "", ""]);
-  const [correct, setCorrect] = useState("");
-  const [marks, setMarks] = useState(1);
   const [questions, setQuestions] = useState([]);
+  const [newQ, setNewQ] = useState({ questionText: "", options: "", correctAnswer: "" });
 
   useEffect(() => {
-    load();
+    if (assessmentId) {
+      getQuestionsForAssessmentAdmin(assessmentId)
+        .then(res => setQuestions(res.data))
+        .catch(err => console.error("Error fetching questions:", err));
+    }
   }, [assessmentId]);
 
-  const load = () => {
-    getQuestionsForAssessmentAdmin(assessmentId)
-      .then(res => setQuestions(res.data))
-      .catch(err => console.error("Error loading questions:", err));
-  };
+  const handleAdd = async () => {
+    if (!assessmentId) return;
 
-  const onOptionChange = (i, val) => {
-    const arr = [...options];
-    arr[i] = val;
-    setOptions(arr);
-  };
+    await createQuestion({
+      assessmentId: Number(assessmentId),
+      questionText: newQ.questionText,
+      options: newQ.options.split(",").map(opt => opt.trim()),
+      correctAnswer: newQ.correctAnswer
+    });
 
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    if (!questionText.trim() || options.some(opt => !opt.trim()) || !correct.trim()) {
-      alert("Please fill all fields and provide correct answer.");
-      return;
-    }
-    try {
-      await createQuestion({
-        assessmentId: Number(assessmentId),
-        questionText,
-        options,
-        correctAnswer: correct,
-        marks: Number(marks)
-      });
-      setQuestionText("");
-      setOptions(["", "", "", ""]);
-      setCorrect("");
-      setMarks(1);
-      load();
-    } catch (err) {
-      console.error("Error creating question:", err);
-      alert("Failed to create question. Please try again.");
-    }
+    setNewQ({ questionText: "", options: "", correctAnswer: "" });
+
+    getQuestionsForAssessmentAdmin(assessmentId).then(res => setQuestions(res.data));
   };
 
   return (
-    <div className="manage-questions">
-      <h2>Questions for Assessment {assessmentId}</h2>
+    <div className="manage-questions-container">
+      <h2>Manage Questions (Assessment {assessmentId})</h2>
 
-      <form onSubmit={onSubmit}>
-        <textarea
-          value={questionText}
-          onChange={e => setQuestionText(e.target.value)}
-          placeholder="Question"
-          required
-        />
-        <div>
-          {options.map((opt, i) => (
-            <input
-              key={i}
-              type="text"
-              value={opt}
-              onChange={e => onOptionChange(i, e.target.value)}
-              placeholder={`Option ${i + 1}`}
-              required
-            />
-          ))}
-        </div>
-        <input
-          type="text"
-          value={correct}
-          onChange={e => setCorrect(e.target.value)}
-          placeholder="Correct option text (exact match)"
-          required
-        />
-        <input
-          type="number"
-          value={marks}
-          onChange={e => setMarks(e.target.value)}
-          min={1}
-          required
-        />
-        <button type="submit">Add Question</button>
-      </form>
-
-      <h3>Existing Questions</h3>
       <ul>
         {questions.map(q => (
           <li key={q.id}>
-            {q.questionText} (marks: {q.marks}) — Correct: {q.correctAnswer}
+            {q.questionText} (Ans: {q.correctAnswer})
           </li>
         ))}
       </ul>
+
+      <h3>Add Question</h3>
+      <input
+        placeholder="Question"
+        value={newQ.questionText}
+        onChange={e => setNewQ({ ...newQ, questionText: e.target.value })}
+      />
+      <input
+        placeholder="Options (comma separated)"
+        value={newQ.options}
+        onChange={e => setNewQ({ ...newQ, options: e.target.value })}
+      />
+      <input
+        placeholder="Correct Answer"
+        value={newQ.correctAnswer}
+        onChange={e => setNewQ({ ...newQ, correctAnswer: e.target.value })}
+      />
+      <button onClick={handleAdd}>Add</button>
     </div>
   );
 }

@@ -1,29 +1,6 @@
-//import React from "react";
-//
-//export default function Home() {
-//  const user = JSON.parse(localStorage.getItem("user") || "null");
-//  return (
-//    <div style={{ padding: 24 }}>
-//      <h1>Home</h1>
-//      {user ? (
-//        <>
-//          <p>Hello, <b>{user.name}</b> 👋</p>
-//          <p>Your role: <b>{user.role}</b></p>
-//          <button onClick={() => { localStorage.removeItem("user"); window.location.href="/login"; }}>
-//            Logout
-//          </button>
-//        </>
-//      ) : (
-//        <p>Please <a href="/login">login</a>.</p>
-//      )}
-//    </div>
-//  );
-//}
-
 import React from "react";
 import "./Home.css";
 import { Link } from "react-router-dom";
-
 
 export default function Home() {
   const user = JSON.parse(localStorage.getItem("user") || "null");
@@ -34,25 +11,38 @@ export default function Home() {
   };
 
   return (
-    <div style={{ padding: 24 }}>
-      <h1>Home</h1>
+    <div className="home-container">
+      {/* Banner Section */}
+      <div className="home-banner">
+        <div className="banner-text">
+          <h1>Welcome to LMS Platform</h1>
+          <p>Learn. Practice. Succeed.</p>
+        </div>
+        <div className="banner-image">
+          <img src="/images/home.png.jpg" alt="Learning illustration" />
+        </div>
+      </div>
+
+      {/* Dashboard or Login Prompt */}
       {user ? (
-        <>
-          <p>Hello, <b>{user.name}</b> 👋</p>
+        <div className="home-dashboard">
+          <p className="greeting">Hello, <b>{user.name}</b></p>
           <p>Your role: <b>{user.role}</b></p>
 
-          {/* Role-based dashboards */}
-          {user.role === "ADMIN" ? (
-            <Link to="/admin">Go to Admin Dashboard</Link>
-          ) : (
-            <Link to="/user">Go to User Dashboard</Link>
-          )}
+          <div className="dashboard-cards">
+            {user.role === "ADMIN" ? (
+              <Link to="/admin" className="card">Admin Dashboard</Link>
+            ) : (
+              <Link to="/user" className="card">User Dashboard</Link>
+            )}
+          </div>
 
-          <br /><br />
-          <button onClick={handleLogout}>Logout</button>
-        </>
+          <button className="logout-btn" onClick={handleLogout}>Logout</button>
+        </div>
       ) : (
-        <p>Please <a href="/login">login</a>.</p>
+        <div className="login-prompt">
+          <p>Please <Link to="/login">login</Link> to access your dashboard.</p>
+        </div>
       )}
     </div>
   );

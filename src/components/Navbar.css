@@ -1,50 +1,93 @@
-/* Navbar container */
+/* ==============================
+   Navbar Styles
+============================== */
 nav {
-  background-color: #ffffff; /* bright white */
-  padding: 12px 24px;
+  width: 100%;                 /* Full width */
+  position: fixed;             /* Stick to top */
+  top: 0;
+  left: 0;
+
+  background: #0d47a1;        /* Deep Blue */
+  padding: 15px 40px;         /* Adjust padding for height */
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* soft shadow for depth */
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  font-family: 'Inter', sans-serif;
+  z-index: 1000;              /* Stay on top of content */
+  box-sizing: border-box;
 }
 
-/* Navbar links */
-nav a {
-  color: #2c3e50; /* dark blue-gray text for contrast */
+/* Logo (optional) */
+nav .logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fbbf24;
   text-decoration: none;
-  margin: 0 12px;
-  font-weight: 500;
+}
+
+/* Links */
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 16px;
+  font-weight: 600;
   transition: color 0.3s ease, transform 0.2s ease;
 }
 
 nav a:hover {
-  color: #1abc9c; /* bright teal hover */
+  color: #fbbf24; /* Warm Orange */
   transform: translateY(-2px);
 }
 
-/* Navbar sections */
-nav .left-links,
-nav .right-actions {
+/* Right-side container for links & buttons */
+nav .nav-right {
   display: flex;
   align-items: center;
+  gap: 15px;
 }
 
-/* Buttons in navbar */
+/* Logout / Action Button */
 nav button {
-  background-color: #1abc9c; /* bright teal button */
-  border: none;
-  padding: 6px 16px;
-  border-radius: 8px;
+  background: #f97316; /* Orange */
   color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
   cursor: pointer;
-  font-weight: 500;
-  transition: background 0.3s ease, transform 0.2s ease;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
 }
 
 nav button:hover {
-  background-color: #16a085; /* darker teal on hover */
-  transform: translateY(-2px);
+  background: #ea580c;
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 20px;
+    gap: 10px;
+  }
+
+  nav a {
+    margin: 6px 0;
+    font-size: 15px;
+  }
+
+  nav .nav-right {
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  nav button {
+    width: 100%;
+  }
 }
